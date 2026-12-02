@@ -1,13 +1,13 @@
 # Stage 1: Maven distribution, copied into the native build stage below.
 # The GraalVM image ships a JDK but no build tool, and Maven is pure Java, so
 # copying it in is cheaper and more predictable than installing it there.
-FROM docker.io/library/maven:3-eclipse-temurin-25-alpine AS maven
+FROM docker.io/library/maven:3-eclipse-temurin-26-alpine AS maven
 
 # Stage 2: Compile the application into a native executable.
 # The toolchain is JDK 25 while the project's language level stays at 21: the
 # compiler targets 21 via maven.compiler.release, and 25 is simply the JDK the
 # current Liberica NIK release ships.
-FROM docker.io/bellsoft/liberica-native-image-kit-container:jdk-25-nik-25-musl AS build
+FROM docker.io/bellsoft/liberica-native-image-kit-container:jdk-25-nik-25.0.5.0.3-musl AS build
 
 COPY --from=maven /usr/share/maven /usr/share/maven
 ENV PATH="/usr/share/maven/bin:${PATH}"
