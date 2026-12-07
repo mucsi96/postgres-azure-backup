@@ -1,7 +1,7 @@
 # Stage 1: Maven distribution, copied into the native build stage below.
 # The GraalVM image ships a JDK but no build tool, and Maven is pure Java, so
 # copying it in is cheaper and more predictable than installing it there.
-FROM docker.io/library/maven:3-eclipse-temurin-26-alpine AS maven
+FROM docker.io/library/maven:3-eclipse-temurin-27-alpine AS maven
 
 # Stage 2: Compile the application into a native executable.
 # The toolchain is JDK 25 while the project's language level stays at 21: the
@@ -31,7 +31,7 @@ RUN mvn -Pnative native:compile -DskipTests -B \
     -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn
 
 # Stage 3: Runtime image
-FROM docker.io/library/alpine:3.24
+FROM docker.io/library/alpine:3.25
 LABEL org.opencontainers.image.source="https://github.com/mucsi96/postgres-azure-backup"
 
 VOLUME /tmp
