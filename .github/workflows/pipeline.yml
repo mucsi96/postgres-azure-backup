@@ -55,7 +55,9 @@ jobs:
           tags: localhost/postgres-azure-backup-server:test
           outputs: type=docker,dest=/tmp/server-image.tar
           cache-from: type=gha,scope=server-test
-          cache-to: type=gha,mode=max,scope=server-test
+          # Pull requests read the main branch cache but do not write their own:
+          # PR-scoped entries can't be reused after merge and evict main's layers.
+          cache-to: ${{ github.event_name != 'pull_request' && 'type=gha,mode=max,scope=server-test' || '' }}
       - name: Upload server image
         uses: actions/upload-artifact@v7
         with:
