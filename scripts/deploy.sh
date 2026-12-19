@@ -99,6 +99,12 @@ helm upgrade $SERVER_RELEASE_NAME mucsi96/spring-app \
     --set persistentVolumeClaims[2].mountPath=/app/storage/cooking \
     --set persistentVolumeClaims[2].storageClassName="" \
     --set persistentVolumeClaims[2].storage=5Gi \
+    --set persistentVolumeClaims[3].name=film-tracker-backup-pvc \
+    --set persistentVolumeClaims[3].accessMode=ReadWriteOnce \
+    --set persistentVolumeClaims[3].volumeName=film-tracker-backup \
+    --set persistentVolumeClaims[3].mountPath=/app/storage/film-tracker \
+    --set persistentVolumeClaims[3].storageClassName="" \
+    --set persistentVolumeClaims[3].storage=5Gi \
     --set resources.requests.memory=128Mi \
     --set resources.requests.cpu=50m \
     --set resources.limits.memory=512Mi \
