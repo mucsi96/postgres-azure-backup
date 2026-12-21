@@ -1,7 +1,7 @@
 http:
   routers:
     server:
-      rule: "PathPrefix(`/api`) || PathPrefix(`/actuator`)"
+      rule: "PathPrefix(`/api`)"
       priority: 10
       service: server
       entryPoints:

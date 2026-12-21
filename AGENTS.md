@@ -283,7 +283,6 @@ AZURE_TENANT_ID                    # Azure AD tenant
 STORAGE_ACCOUNT_BLOB_URL           # Blob Storage endpoint
 STORAGE_ACCOUNT_CONTAINER_NAME     # Backup container
 DATABASES_CONFIG_PATH              # Config file path
-SPRING_ACTUATOR_PORT               # Management port
 ```
 
 ### Environment Variables (Optional)
@@ -691,7 +690,6 @@ same inside the pod network and on the host.
 | ----- | -------------------- | -------------- | ---------------------------------------------------- |
 | 8160  | Traefik web entry    | yes            | Application entry point — UI + `/api` proxy         |
 | 8161  | Traefik dashboard    | yes            | Traefik admin / ping endpoint                       |
-| 8162  | Server actuator      | yes            | Spring Boot `management.server.port`                |
 | 8163  | Azurite blob storage | yes            | Azure Blob Storage emulator (`--blobPort 8163`)     |
 | 8164  | PostgreSQL `db1`     | yes            | First test database (`PGPORT=8164`)                 |
 | 8165  | PostgreSQL `db2`     | yes            | Second test database (`PGPORT=8165`)                |

@@ -46,7 +46,7 @@ public class SecurityConfiguration {
         http.authorizeHttpRequests(requests -> requests
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                 .requestMatchers("/actuator/**").permitAll()
-                .requestMatchers("/download/**").permitAll()
+                .requestMatchers("/api/download/**").permitAll()
                 .anyRequest().hasAuthority("SCOPE_api-access"));
 
         return http.build();

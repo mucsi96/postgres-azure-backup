@@ -34,7 +34,7 @@ public class DownloadController {
     private final DatabaseService databaseService;
     private final ZipService zipService;
 
-    @GetMapping("/download/{token}")
+    @GetMapping("/api/download/{token}")
     ResponseEntity<Resource> download(@PathVariable String token)
             throws IOException, InterruptedException {
         DownloadTokenInfo tokenInfo = downloadTokenService.consumeToken(token)

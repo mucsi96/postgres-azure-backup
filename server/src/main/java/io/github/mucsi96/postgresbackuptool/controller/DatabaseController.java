@@ -24,7 +24,7 @@ import lombok.RequiredArgsConstructor;
 
 @RestController
 @Validated
-@RequestMapping(produces = MediaType.APPLICATION_JSON_VALUE, path = "/")
+@RequestMapping(produces = MediaType.APPLICATION_JSON_VALUE, path = "/api")
 @RequiredArgsConstructor
 public class DatabaseController {
     private final DatabaseService databaseService;

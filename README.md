@@ -109,12 +109,11 @@ the host.
 | ----- | -------------------- | -------------------------------------------------------- |
 | 8160  | Traefik web entry    | Application entry point — UI + `/api` reverse-proxy      |
 | 8161  | Traefik dashboard    | Traefik admin/ping endpoint                              |
-| 8162  | Server actuator      | Spring Boot management port (`/actuator/health/...`)     |
 | 8163  | Azurite blob storage | Azure Blob Storage emulator                              |
 | 8164  | PostgreSQL `db1`     | First test database                                      |
 | 8165  | PostgreSQL `db2`     | Second test database                                     |
 | 8166  | Mock OAuth2          | `ghcr.io/mucsi96/mock-oidc-provider:12` — issues JWTs in test mode  |
-| 8168  | Server (Spring Boot) | Local port served by the server container                |
+| 8168  | Server (Spring Boot) | Server container: API under `/api`, health at `/actuator/health/...` |
 
 When running tests or accessing the application from a browser on the
 host, only **8160–8166** are exposed.
@@ -123,7 +122,6 @@ host, only **8160–8166** are exposed.
 
 - `AZURE_CLIENT_ID`
 - `AZURE_TENANT_ID`
-- `SPRING_ACTUATOR_PORT`
 - `STORAGE_ACCOUNT_BLOB_URL`
 - `STORAGE_ACCOUNT_CONTAINER_NAME`
 
@@ -254,7 +252,6 @@ helm upgrade postgres-azure-backup-server mucsi96/spring-app \
     --set-string image=ghcr.io/mucsi96/postgres-azure-backup-server:42 \
     --set entryPoint=web \
     --set host=$hostname \
-    --set basePath=/api \
     --set clientId=$apiClientId \
     --set serviceAccountName=postgres-azure-backup-api-workload-identity \
     --wait
