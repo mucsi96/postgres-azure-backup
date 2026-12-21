@@ -1,7 +1,5 @@
 server:
   forward-headers-strategy: framework
-  servlet:
-    context-path: /api
 spring:
   cloud:
     azure:
@@ -23,8 +21,6 @@ spring:
           audiences: ${api-client-id:}
 
 management:
-  server:
-    port: ${SPRING_ACTUATOR_PORT}
   endpoints:
     web:
       exposure:
